@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dockenv-check"
+version = "0.1.0"
+description = "Audit .env, .env.example and Docker Compose files for missing variables, drift, duplicate keys and leaked secrets."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Temur Adilbekov", email = "temuradilbekov468@gmail.com" }]
+keywords = ["dotenv", "env", "docker-compose", "compose", "secrets", "lint", "ci"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: System :: Systems Administration",
+    "Typing :: Typed",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.6"]
+
+[project.scripts]
+dockenv = "dockenv.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tadilbekov/dockenv-check"
+Issues = "https://github.com/tadilbekov/dockenv-check/issues"
+Source = "https://github.com/tadilbekov/dockenv-check"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dockenv"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/dockenv", "tests", "README.md", "LICENSE", "CONTRIBUTING.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["dockenv"]
