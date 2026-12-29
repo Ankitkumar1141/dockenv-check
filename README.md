@@ -191,7 +191,7 @@ Compose interpolation follows the [Compose specification](https://docs.docker.co
 
 Only files that are meant to be committed are scanned: `.env.example` and Compose files. Your real `.env` is expected to hold secrets and is not scanned.
 
-- **error**: known token formats (private key blocks, AWS access key IDs, GitHub, Slack, Stripe live, Google, OpenAI, Anthropic and SendGrid keys), or a high-entropy value under a sensitive key name.
+- **error**: known token formats (private key blocks, AWS access key IDs, GitHub, GitLab, Slack, Stripe live, Google, OpenAI, Anthropic, SendGrid, Hugging Face and npm keys), or a high-entropy value under a sensitive key name.
 - **warning**: a hardcoded literal under a sensitive key name (`POSTGRES_PASSWORD: hunter2`), or a password embedded in a URL.
 - Placeholders such as empty values, `${VAR}`, `changeme`, `<your-token>` or `xxxx` are ignored, as are booleans, numbers and file paths (`POSTGRES_PASSWORD_FILE=/run/secrets/db`).
 - Matched values are always masked in the output, so CI logs never contain the secret.
@@ -240,17 +240,17 @@ jobs:
 
 ## pre-commit
 
-Add the hook to `.pre-commit-config.yaml`. Replace `<revision>` with a release tag or full commit SHA that contains [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml). The `v0.1.0` tag predates the hook.
+Add the hook to `.pre-commit-config.yaml`:
 
 ```yaml
 repos:
   - repo: https://github.com/tadilbekov/dockenv-check
-    rev: <revision>
+    rev: v0.2.0
     hooks:
       - id: dockenv
 ```
 
-Run `pre-commit install` to enable the hook. When you stage a change to `.env.example` or a Compose file, pre-commit runs `dockenv check` from the repository root. It installs `dockenv` in its own Python environment.
+Run `pre-commit install` to enable the hook. When you stage a change to an example env file (`.env.example`, `.env.sample`, `.env.template`, `.env.dist`) or a Compose file, pre-commit runs `dockenv check` from the repository root. It installs `dockenv` in its own Python environment.
 
 ## Design decisions
 
