@@ -1,6 +1,7 @@
 # dockenv
 
 [![CI](https://github.com/tadilbekov/dockenv-check/actions/workflows/ci.yml/badge.svg)](https://github.com/tadilbekov/dockenv-check/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/dockenv-check)](https://pypi.org/project/dockenv-check/)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://github.com/tadilbekov/dockenv-check/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
