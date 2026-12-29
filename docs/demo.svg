@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="350" viewBox="0 0 920 350" role="img" aria-label="dockenv check terminal demo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Terminal window -->
+  <rect x="0.5" y="0.5" width="919" height="349" rx="12" fill="url(#bg)" stroke="#30363d"/>
+
+  <!-- Title bar -->
+  <path d="M 12 0.5 H 908 A 11.5 11.5 0 0 1 919.5 12 V 38 H 0.5 V 12 A 11.5 11.5 0 0 1 12 0.5 Z" fill="#1c2128"/>
+  <line x1="0.5" y1="38" x2="919.5" y2="38" stroke="#30363d"/>
+
+  <!-- Traffic lights -->
+  <circle cx="22" cy="19" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="19" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="19" r="6" fill="#27c93f"/>
+
+  <!-- Window title -->
+  <text x="460" y="23" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">dockenv — ~/projects/myapp</text>
+
+  <!-- Terminal body -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" xml:space="preserve">
+    <!-- Command -->
+    <text x="22" y="68"><tspan fill="#3fb950" font-weight="700">$</tspan><tspan fill="#e6edf3"> dockenv check</tspan></text>
+
+    <!-- Findings -->
+    <text x="22" y="96"><tspan fill="#e6edf3" font-weight="700">.env:</tspan> <tspan fill="#f85149" font-weight="700">error</tspan> <tspan fill="#8b949e">[missing-key]</tspan> <tspan fill="#c9d1d9">'STRIPE_SECRET_KEY' is defined in .env.example (line 11) but missing from .env</tspan></text>
+
+    <text x="22" y="120"><tspan fill="#e6edf3" font-weight="700">.env:9:</tspan> <tspan fill="#f85149" font-weight="700">error</tspan> <tspan fill="#8b949e">[duplicate-key]</tspan> <tspan fill="#c9d1d9">Duplicate key 'DEBUG' (first defined on line 3)</tspan></text>
+
+    <text x="22" y="144"><tspan fill="#e6edf3" font-weight="700">.env:11:</tspan> <tspan fill="#d29922" font-weight="700">warning</tspan> <tspan fill="#8b949e">[extra-key]</tspan> <tspan fill="#c9d1d9">'CELERY_CONCURRENCY' is not documented in .env.example</tspan></text>
+
+    <text x="22" y="168"><tspan fill="#e6edf3" font-weight="700">.env.example:11:</tspan> <tspan fill="#f85149" font-weight="700">error</tspan> <tspan fill="#8b949e">[secret-detected]</tspan> <tspan fill="#c9d1d9">'STRIPE_SECRET_KEY' looks like a Stripe live secret key (sk_l...)</tspan></text>
+
+    <text x="22" y="192"><tspan fill="#e6edf3" font-weight="700">compose.yaml:10:</tspan> <tspan fill="#f85149" font-weight="700">error</tspan> <tspan fill="#8b949e">[compose-undefined-var]</tspan> <tspan fill="#c9d1d9">'${IMAGE_TAG}' is used without a default but not defined in .env or .env.example</tspan></text>
+
+    <text x="22" y="216"><tspan fill="#e6edf3" font-weight="700">compose.yaml:11:</tspan> <tspan fill="#d29922" font-weight="700">warning</tspan> <tspan fill="#8b949e">[compose-undocumented-var]</tspan> <tspan fill="#c9d1d9">'CELERY_CONCURRENCY' is only defined in .env; document it in .env.example</tspan></text>
+
+    <text x="22" y="240"><tspan fill="#e6edf3" font-weight="700">compose.yaml:15:</tspan> <tspan fill="#d29922" font-weight="700">warning</tspan> <tspan fill="#8b949e">[secret-detected]</tspan> <tspan fill="#c9d1d9">'POSTGRES_PASSWORD' has a hardcoded value; use an empty value or a placeholder (***)</tspan></text>
+
+    <!-- Summary -->
+    <text x="22" y="278" fill="#8b949e">Checked .env, .env.example, compose.yaml</text>
+    <text x="22" y="302" fill="#f85149" font-weight="700">Found 4 errors and 3 warnings.</text>
+
+    <!-- Exit code -->
+    <text x="22" y="330"><tspan fill="#3fb950" font-weight="700">$</tspan><tspan fill="#e6edf3"> echo $?</tspan>  <tspan fill="#8b949e"># exits 1 so CI stops the deploy</tspan></text>
+  </g>
+</svg>

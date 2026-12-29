@@ -50,7 +50,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--example",
         type=Path,
         metavar="PATH",
-        help="path to the .env.example file (default: DIR/.env.example)",
+        help="path to the example env file (default: first of .env.example, "
+        ".env.sample, .env.template, .env.dist in DIR)",
     )
     check.add_argument(
         "--compose",

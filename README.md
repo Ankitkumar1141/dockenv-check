@@ -6,6 +6,8 @@
 
 Catch missing variables, `.env` drift, duplicate keys and committed secrets in `.env`, `.env.example` and Docker Compose files before you deploy.
 
+![dockenv check terminal demo](https://raw.githubusercontent.com/tadilbekov/dockenv-check/main/docs/demo.svg)
+
 > **Package name vs. command:** the PyPI package is **`dockenv-check`**, the command it installs is **`dockenv`**.
 >
 > ```bash

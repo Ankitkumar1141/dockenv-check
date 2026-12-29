@@ -15,7 +15,15 @@ def test_pre_commit_checks_the_project_for_env_example_and_compose_changes() -> 
     assert hook["pass_filenames"] is False
 
     files = re.compile(hook["files"])
-    for path in (".env.example", "compose.yml", "docker-compose.yaml", "app/compose.override.yaml"):
+    for path in (
+        ".env.example",
+        ".env.sample",
+        ".env.template",
+        ".env.dist",
+        "compose.yml",
+        "docker-compose.yaml",
+        "app/compose.override.yaml",
+    ):
         assert files.search(path), path
     for path in (".env", "mycompose.yml", "compose.yaml.bak", "README.md"):
         assert not files.search(path), path

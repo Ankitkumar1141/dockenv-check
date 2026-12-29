@@ -3,4 +3,4 @@
   entry: dockenv check
   language: python
   pass_filenames: false
-  files: '(^|/)(\.env\.example|(docker-)?compose(\.override)?\.ya?ml)$'
+  files: '(^|/)(\.env\.(example|sample|template|dist)|(docker-)?compose(\.override)?\.ya?ml)$'
